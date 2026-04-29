@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Ameena Wafa & Rishad T Y</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfaf5;
+            --text-gold: #b08d57;
+            --text-black: #1a1a1a;
+            --accent-soft: #eae1d6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Lato', sans-serif;
+            color: var(--text-black);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .floral-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/cream-pixels.png');
+            background-attachment: fixed;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1, h2 { font-family: 'Playfair Display', serif; }
+
+        .script-font {
+            font-family: 'Great Vibes', cursive;
+            color: var(--text-gold);
+            font-size: 2.5rem;
+        }
+
+        /* --- Music Button --- */
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 1000;
+            background: white;
+            border: 1.5px solid var(--text-gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .music-control.playing {
+            animation: rotate 5s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- Swipe Icon Animation --- */
+        .swipe-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-gold);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .scroll-icon {
+            width: 24px;
+            height: 40px;
+            border: 2px solid var(--text-gold);
+            border-radius: 12px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .scroll-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--text-gold);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 8px;
+            animation: swipeDown 1.5s infinite;
+        }
+
+        @keyframes swipeDown {
+            0% { opacity: 0; top: 8px; }
+            50% { opacity: 1; }
+            100% { opacity: 0; top: 25px; }
+        }
+
+        /* --- Page Styles --- */
+        #home {
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), 
+                        url('https://www.toptal.com/designers/subtlepatterns/patterns/floral-pntg.png');
+        }
+        .hero-circle {
+            border: 2px solid var(--text-black);
+            padding: 40px;
+            border-radius: 100px 100px 0 0;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .save-the-date { letter-spacing: 5px; font-size: 1.5rem; text-transform: uppercase; }
+
+        #invitation { background-color: #fff; border-top: 1px solid var(--accent-soft); }
+        .parents { font-size: 1.1rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .couple-names { font-size: 3.5rem; margin: 15px 0; color: var(--text-black); }
+
+        .info-box {
+            border: 1px solid var(--text-gold);
+            padding: 30px;
+            margin: 15px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .btn-map {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: var(--text-black);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-map:hover { background-color: var(--text-gold); }
+
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        .nav-dots a {
+            display: block;
+            width: 10px;
+            height: 10px;
+            background: var(--text-gold);
+            margin: 15px 0;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 600px) {
+            .couple-names { font-size: 2.8rem; }
+            .script-font { font-size: 2.2rem; }
+            h1 { font-size: 3.5rem !important; }
+        }
+    </style>
+</head>
+<body class="floral-bg">
+
+    <div class="music-control" onclick="toggleMusic()" id="musicBtn">
+        <span id="musicIcon" style="font-size: 20px;">🎵</span>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="nav-dots">
+        <a href="#home"></a>
+        <a href="#invitation"></a>
+        <a href="#schedule"></a>
+        <a href="#venue"></a>
+    </div>
+
+    <section id="home">
+        <div class="hero-circle">
+            <p class="save-the-date">Save The Date</p>
+            <h1 style="font-size: 5rem;">W <span class="script-font" style="font-size: 2.5rem;">and</span> R</h1>
+        </div>
+        <p style="letter-spacing: 3px;">JUNE 11, 2026</p>
+
+        <div class="swipe-indicator">
+            <div class="scroll-icon">
+                <div class="scroll-dot"></div>
+            </div>
+            <p>Swipe Up</p>
+        </div>
+    </section>
+
+    <section id="invitation">
+        <p class="script-font">In the Name of Allah</p>
+        <p style="font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 40px;">THE MOST GRACIOUS AND THE MOST MERCIFUL</p>
+        
+        <p class="parents">Mr. Imthiyaz & Mrs. Saudha</p>
+        <p>Wafa Manzil Gulwady, Kundapura</p>
+        
+        <p style="margin: 30px 0; max-width: 600px; line-height: 1.6;">Cordially invite you and your family on this auspicious occasion of the marriage of our daughter</p>
+        
+        <h1 class="couple-names">Ameena Wafa</h1>
+        <p class="script-font">with</p>
+        <h1 class="couple-names">Rishad T Y</h1>
+        <p>(S/o Yusuf TM, Kodagu, Virajpet)</p>
+    </section>
+
+    <section id="schedule">
+        <h2 class="script-font" style="font-size: 3.5rem;">Insha Allah</h2>
+        <div class="info-box">
+            <h3>THURSDAY</h3>
+            <h1 style="color: var(--text-gold);">11th June 2026</h1>
+            <p>(DHUL-HIJJAH 25, HIJRI 1447)</p>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid var(--accent-soft);">
+            <p><strong>Nikah:</strong> 11:30 AM</p>
+            <p><strong>Lunch:</strong> After Nikah</p>
+        </div>
+    </section>
+
+    <section id="venue">
+        <h2 style="margin-bottom: 20px;">Venue</h2>
+        <p style="font-size: 1.5rem; color: var(--text-gold);">"Aditya Place & Resort"</p>
+        <p>Angalli, Basrur</p>
+        
+        <a href="https://maps.google.com" target="_blank" class="btn-map">View on Google Maps</a>
+
+        <div style="margin-top: 50px;">
+            <p style="font-weight: bold; letter-spacing: 1px;">CONTACT:</p>
+            <p>9986540558, 9019730536</p>
+        </div>
+        
+        <p class="script-font" style="margin-top: 40px;">Waiting for your arrival...</p>
+    </section>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        const btn = document.getElementById("musicBtn");
+        const icon = document.getElementById("musicIcon");
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().catch(e => console.log("Audio play failed", e));
+                btn.classList.add("playing");
+                icon.innerText = "⏸️";
+            } else {
+                music.pause();
+                btn.classList.remove("playing");
+                icon.innerText = "🎵";
+            }
+        }
+    </script>
+
+</body>
+  </html>
+  
